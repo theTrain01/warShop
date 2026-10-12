@@ -1,0 +1,52 @@
+.shop {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 32px 80px;
+  }
+  
+  .shop__title {
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+  }
+  
+  .shop__tabs {
+    display: flex;
+    gap: 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  
+  .shop__tab {
+    padding: 16px 0;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    position: relative;
+    transition: color 0.2s;
+  }
+  
+  .shop__tab:hover {
+    color: var(--text);
+  }
+  
+  .shop__tab.active {
+    color: var(--text);
+  }
+  
+  .shop__tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--accent);
+  }
+  
+  @media (max-width: 640px) {
+    .shop {
+      padding: 40px 20px 60px;
+    }
+  }

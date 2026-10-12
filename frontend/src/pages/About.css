@@ -1,0 +1,170 @@
+/* ============================================
+   INFO
+   ============================================ */
+
+   .info {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 80px;
+  }
+  
+  /* ---------- SIDEBAR ---------- */
+  
+  .info__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+  
+  .info__nav-item {
+    text-align: left;
+    padding: 8px 0;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  
+  .info__nav-item:hover {
+    color: var(--text);
+  }
+  
+  .info__nav-item.active {
+    color: var(--text);
+  }
+  
+  /* ---------- CONTENT ---------- */
+  
+  .info__content {
+    max-width: 640px;
+  }
+  
+  .info__section h2 {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 32px;
+    color: var(--text);
+  }
+  
+  .info__section h3 {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    font-weight: 600;
+    margin: 28px 0 8px;
+  }
+  
+  .info__section p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  
+  .info__section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+  }
+  
+  .info__section li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  
+  .info__section li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+  
+  .info__sign {
+    margin-top: 24px;
+    color: var(--muted) !important;
+    letter-spacing: 0.2em;
+    font-size: 12px !important;
+  }
+  
+  /* ---------- CONTACTS BLOCK ---------- */
+  
+  .info__contact {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .info__contact-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+  
+  .info__contact a {
+    color: var(--text);
+    font-size: 16px;
+    transition: color 0.2s;
+  }
+  
+  .info__contact a:hover {
+    color: var(--accent);
+  }
+  
+  .info__note {
+    margin-top: 24px;
+    color: var(--muted) !important;
+    font-size: 14px !important;
+  }
+  
+  .info__section > * {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.6s ease forwards;
+    animation-delay: calc(var(--i, 0) * 0.08s);
+  }
+  
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ---------- MOBILE ---------- */
+  
+  @media (max-width: 800px) {
+    .info {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 40px 20px 80px;
+    }
+  
+    .info__nav {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+  
+    .info__contact {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
