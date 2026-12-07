@@ -77,3 +77,81 @@
       height: 26px;
     }
   }
+
+  .header__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 16px;
+    border-left: 1px solid var(--border);
+  }
+  
+  .header__email {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+
+  .header__email:hover {
+    color: var(--text);
+  }
+  
+  .header__logout {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  
+  .header__logout:hover {
+    color: var(--text);
+  }
+  .header__link--admin {
+    color: var(--accent);
+  }
+  
+  .header__link--admin:hover,
+  .header__link--admin.active {
+    color: var(--accent);
+    opacity: 0.8;
+  }
+
+  .header__link--admin {
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .header__link--admin:hover,
+  .header__link--admin.active {
+    color: var(--accent);
+    opacity: 0.85;
+  }
+  
+  .header__admin-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    background: #d14334;
+    color: #fff;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0;
+    animation: badgePop 0.3s ease;
+  }
+  
+  @keyframes badgePop {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }

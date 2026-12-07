@@ -1,0 +1,238 @@
+.pform {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-y: auto;
+  }
+  
+  .pform__box {
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  
+  .pform__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .pform__title {
+    font-size: 15px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  
+  .pform__close {
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+    color: var(--muted);
+  }
+  
+  .pform__close:hover {
+    color: var(--text);
+  }
+  
+  .pform__body {
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  
+  .pform__section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .pform__section-title {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .pfield {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  
+  .pfield__label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  
+  .pfield__input {
+    height: 40px;
+    padding: 0 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s;
+  }
+  
+  .pfield__input:focus {
+    outline: none;
+    border-color: var(--muted);
+  }
+  
+  .pfield__textarea {
+    height: auto;
+    padding: 10px 12px;
+    resize: vertical;
+    min-height: 70px;
+    line-height: 1.5;
+  }
+  
+  .pfield-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+  }
+  
+  .pfield__check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    padding-bottom: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  
+  .pfield__remove {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 18px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  
+  .pfield__remove:hover:not(:disabled) {
+    color: #d17a6a;
+    border-color: #b45a4a;
+  }
+  
+  .pfield__remove:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+  
+  .pform__add-row {
+    padding: 10px 16px;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s, border-color 0.2s;
+    align-self: flex-start;
+  }
+  
+  .pform__add-row:hover {
+    color: var(--text);
+    border-color: var(--muted);
+  }
+  
+  .pspec-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 40px;
+    gap: 8px;
+    align-items: center;
+  }
+  
+  .pform__error {
+    padding: 12px 14px;
+    border: 1px solid #b45a4a;
+    color: #d17a6a;
+    font-size: 13px;
+  }
+  
+  .pform__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+  }
+  
+  .pform__cancel {
+    padding: 12px 24px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  
+  .pform__cancel:hover {
+    color: var(--text);
+    border-color: var(--muted);
+  }
+  
+  .pform__submit {
+    padding: 12px 32px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  
+  .pform__submit:hover:not(:disabled) {
+    background: var(--accent);
+  }
+  
+  .pform__submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  @media (max-width: 640px) {
+    .pform {
+      padding: 0;
+    }
+  
+    .pform__box {
+      max-height: 100vh;
+      height: 100vh;
+      border: none;
+    }
+  
+    .pspec-row {
+      grid-template-columns: 1fr 1fr 40px;
+    }
+  
+    .pfield-row {
+      flex-wrap: wrap;
+    }
+  }

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Product } from "../types/product";
 import { useCart } from "../context/CartContext";
 import { useLang } from "../context/LangContext";
+import { getDescription, getSpecLabel, getSpecValue } from "../utils/product";
 import "./ProductModal.css";
 
 interface Props {
@@ -131,8 +132,8 @@ export default function ProductModal({ product, onClose }: Props) {
             <details>
               <summary>{t("modal.description")}</summary>
               <div className="modal__accordion-body">
-                <p>{product.description[lang]}</p>
-              </div>
+                
+              </div><p>{getDescription(product, lang)}</p>
             </details>
 
             <details>
@@ -141,8 +142,8 @@ export default function ProductModal({ product, onClose }: Props) {
                 <dl className="modal__specs">
                   {product.specs.map((sp, i) => (
                     <div key={i} className="modal__spec">
-                      <dt>{sp.label[lang]}</dt>
-                      <dd>{sp.value[lang]}</dd>
+                      <dt>{getSpecLabel(sp, lang)}</dt>
+                      <dd>{getSpecValue(sp, lang)}</dd>
                     </div>
                   ))}
                 </dl>

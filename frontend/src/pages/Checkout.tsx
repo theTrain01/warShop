@@ -1,7 +1,10 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useLang } from "../context/LangContext";
+import { ordersApi } from "../api/orders";
+import { ApiError } from "../api/client";
+import type { TranslationKey } from "../i18n/translations";
 import "./Checkout.css";
 
 interface FormData {
@@ -29,11 +32,13 @@ const emptyForm: FormData = {
 };
 
 export default function Checkout() {
-  const { items, count, total } = useCart();
+  const { items, count, total, clear } = useCart();
   const { t } = useLang();
+  const navigate = useNavigate();
   const [form, setForm] = useState<FormData>(emptyForm);
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
-  const [notice, setNotice] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [globalError, setGlobalError] = useState<string | null>(null);
 
   const update = (key: keyof FormData, value: string) => {
     setForm((f) => ({ ...f, [key]: value }));
@@ -55,15 +60,42 @@ export default function Checkout() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!validate()) {
-      setNotice(true);
-      setTimeout(() => setNotice(false), 4000);
-      return;
+    setGlobalError(null);
+    if (!validate()) return;
+
+    setSubmitting(true);
+    try {
+      const res = await ordersApi.create({
+        email: form.email.trim().toLowerCase(),
+        firstName: form.firstName.trim(),
+        lastName: form.lastName.trim(),
+        phone: form.phone.trim(),
+        country: form.country.trim(),
+        city: form.city.trim(),
+        street: form.street.trim(),
+        apartment: form.apartment.trim(),
+        postalCode: form.postalCode.trim(),
+        items: items.map((i) => ({
+          productId: i.productId,
+          size: i.size,
+          quantity: i.qty,
+        })),
+      });
+
+      clear();
+      navigate(`/order/${res.orderNumber}`);
+    } catch (err) {
+      let code: TranslationKey = "checkout.err_unknown";
+      if (err instanceof ApiError) {
+        if (err.code === "product_not_found") code = "checkout.err_product_gone";
+        else if (err.code === "empty_cart") code = "checkout.err_empty";
+      }
+      setGlobalError(t(code));
+    } finally {
+      setSubmitting(false);
     }
-    setNotice(true);
-    setTimeout(() => setNotice(false), 4000);
   };
 
   /* ---------- EMPTY ---------- */
@@ -99,9 +131,7 @@ export default function Checkout() {
       </header>
 
       <form className="checkout__layout" onSubmit={handleSubmit} noValidate>
-        {/* ---------- LEFT ---------- */}
         <div className="checkout__form">
-          {/* CONTACT */}
           <section className="checkout__section">
             <h2 className="checkout__section-title">
               {t("checkout.contact")}
@@ -118,6 +148,7 @@ export default function Checkout() {
                 value={form.email}
                 onChange={(e) => update("email", e.target.value)}
                 autoComplete="email"
+                disabled={submitting}
               />
               {errors.email && (
                 <span className="field__error">{errors.email}</span>
@@ -138,11 +169,11 @@ export default function Checkout() {
                 value={form.phone}
                 onChange={(e) => update("phone", e.target.value)}
                 autoComplete="tel"
+                disabled={submitting}
               />
             </div>
           </section>
 
-          {/* SHIPPING */}
           <section className="checkout__section">
             <h2 className="checkout__section-title">
               {t("checkout.shipping_address")}
@@ -161,6 +192,7 @@ export default function Checkout() {
                   value={form.firstName}
                   onChange={(e) => update("firstName", e.target.value)}
                   autoComplete="given-name"
+                  disabled={submitting}
                 />
                 {errors.firstName && (
                   <span className="field__error">{errors.firstName}</span>
@@ -179,6 +211,7 @@ export default function Checkout() {
                   value={form.lastName}
                   onChange={(e) => update("lastName", e.target.value)}
                   autoComplete="family-name"
+                  disabled={submitting}
                 />
                 {errors.lastName && (
                   <span className="field__error">{errors.lastName}</span>
@@ -196,6 +229,7 @@ export default function Checkout() {
                 value={form.country}
                 onChange={(e) => update("country", e.target.value)}
                 autoComplete="country-name"
+                disabled={submitting}
               />
               {errors.country && (
                 <span className="field__error">{errors.country}</span>
@@ -213,6 +247,7 @@ export default function Checkout() {
                   value={form.city}
                   onChange={(e) => update("city", e.target.value)}
                   autoComplete="address-level2"
+                  disabled={submitting}
                 />
                 {errors.city && (
                   <span className="field__error">{errors.city}</span>
@@ -231,6 +266,7 @@ export default function Checkout() {
                   value={form.postalCode}
                   onChange={(e) => update("postalCode", e.target.value)}
                   autoComplete="postal-code"
+                  disabled={submitting}
                 />
                 {errors.postalCode && (
                   <span className="field__error">{errors.postalCode}</span>
@@ -248,6 +284,7 @@ export default function Checkout() {
                 value={form.street}
                 onChange={(e) => update("street", e.target.value)}
                 autoComplete="street-address"
+                disabled={submitting}
               />
               {errors.street && (
                 <span className="field__error">{errors.street}</span>
@@ -266,11 +303,11 @@ export default function Checkout() {
                 className="field__input"
                 value={form.apartment}
                 onChange={(e) => update("apartment", e.target.value)}
+                disabled={submitting}
               />
             </div>
           </section>
 
-          {/* DELIVERY */}
           <section className="checkout__section">
             <h2 className="checkout__section-title">
               {t("checkout.delivery_method")}
@@ -299,19 +336,15 @@ export default function Checkout() {
             </label>
           </section>
 
-          {/* PAYMENT */}
           <section className="checkout__section">
             <h2 className="checkout__section-title">
               {t("checkout.payment")}
             </h2>
 
-            <div className="payment-info">
-              {t("checkout.payment_soon")}
-            </div>
+            <div className="payment-info">{t("checkout.payment_soon")}</div>
           </section>
         </div>
 
-        {/* ---------- RIGHT ---------- */}
         <aside className="checkout__summary">
           <h2 className="checkout__summary-title">
             {t("checkout.summary")}
@@ -372,15 +405,19 @@ export default function Checkout() {
             {t("checkout.return")}
           </Link>
 
-          <button type="submit" className="checkout__place">
-            {t("checkout.place_order")}
+          {globalError && (
+            <div className="checkout__global-error">{globalError}</div>
+          )}
+
+          <button
+            type="submit"
+            className="checkout__place"
+            disabled={submitting}
+          >
+            {submitting ? "..." : t("checkout.place_order")}
           </button>
         </aside>
       </form>
-
-      {notice && (
-        <div className="checkout__notice">{t("checkout.notice")}</div>
-      )}
     </div>
   );
 }

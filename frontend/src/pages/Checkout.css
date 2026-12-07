@@ -479,6 +479,14 @@
     background: var(--surface);
     border-color: var(--muted);
   }
+
+  .checkout__global-error {
+    padding: 12px 14px;
+    border: 1px solid #b45a4a;
+    color: #d17a6a;
+    font-size: 13px;
+    text-align: center;
+  }
   
   /* ============================================
      RESPONSIVE

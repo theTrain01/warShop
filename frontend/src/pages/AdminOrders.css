@@ -1,0 +1,205 @@
+.admin-orders {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 32px 120px;
+  }
+  
+  .admin-orders__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .admin-orders__back {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  
+  .admin-orders__back:hover {
+    color: var(--text);
+  }
+  
+  .admin-orders__title {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-top: 8px;
+  }
+  
+  .admin-orders__tabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  
+  .admin-orders__tab {
+    padding: 8px 14px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  
+  .admin-orders__tab:hover {
+    color: var(--text);
+  }
+  
+  .admin-orders__tab.active {
+    color: var(--text);
+    border-color: var(--border);
+  }
+  
+  .admin-orders__loading,
+  .admin-orders__empty {
+    text-align: center;
+    padding: 80px 0;
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  
+  .order-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 140px 160px 40px;
+    gap: 24px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .order-row__main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .order-row__number {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 13px;
+    color: var(--text);
+    letter-spacing: 0.05em;
+  }
+  
+  .order-row__date {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  
+  .order-row__customer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  
+  .order-row__name {
+    font-size: 14px;
+    color: var(--text);
+  }
+  
+  .order-row__email {
+    font-size: 12px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .order-row__total {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: right;
+    white-space: nowrap;
+  }
+  
+  .order-row__status {
+    height: 36px;
+    padding: 0 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  
+  .order-row__status:hover {
+    border-color: var(--muted);
+  }
+  
+  .order-row__status--new {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  
+  .order-row__status--paid {
+    border-color: #4a8f5a;
+    color: #7fbf8f;
+  }
+  
+  .order-row__status--shipped {
+    border-color: #4a7a9f;
+    color: #8fb5cf;
+  }
+  
+  .order-row__status--done {
+    border-color: var(--muted);
+    color: var(--muted);
+  }
+  
+  .order-row__status--cancelled {
+    border-color: #b45a4a;
+    color: #d17a6a;
+  }
+  
+  .order-row__view {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  
+  .order-row__view:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  
+  @media (max-width: 900px) {
+    .admin-orders__head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .order-row {
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 20px 0;
+    }
+  
+    .order-row__main,
+    .order-row__customer {
+      grid-column: 1 / -1;
+    }
+  
+    .order-row__total {
+      text-align: left;
+    }
+  }

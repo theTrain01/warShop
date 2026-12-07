@@ -1,5 +1,3 @@
-import type { LocalizedString } from "../i18n/translations";
-
 export type Category = "clothing" | "shoes";
 
 export interface ProductSize {
@@ -8,8 +6,10 @@ export interface ProductSize {
 }
 
 export interface ProductSpec {
-  label: LocalizedString;
-  value: LocalizedString;
+  labelRu: string;
+  labelEn: string;
+  valueRu: string;
+  valueEn: string;
 }
 
 export interface Product {
@@ -18,8 +18,9 @@ export interface Product {
   price: number;
   category: Category;
   color: string;
-  sizes: ProductSize[];
   images: string[];
-  description: LocalizedString;
+  sizes: ProductSize[];
+  descriptionRu: string;
+  descriptionEn: string;
   specs: ProductSpec[];
 }
